@@ -1,0 +1,20 @@
+# Rime schema
+# encoding: utf-8
+#
+# 雾凇拼音 · 二简词库版
+# 完整沿用雾凇拼音（rime_ice.schema.yaml）的所有设置，只把词库换成
+# 已转换为二简字（第一表 + 第二表）的 rime_ice_ej2.dict.yaml。
+# 需要和雾凇拼音放在同一个用户文件夹里。
+
+__include: rime_ice.schema:/
+
+schema:
+  schema_id: rime_ice_ej2
+  name: 雾凇拼音·二简
+  description: |
+    雾凇拼音 · 二简词库版
+    词库由雾凇拼音转换为《第二次汉字简化方案（草案）》第一、二表字形
+
+__patch:
+  translator/dictionary: rime_ice_ej2
+  radical_reverse_lookup/dictionary: rime_ice_ej2

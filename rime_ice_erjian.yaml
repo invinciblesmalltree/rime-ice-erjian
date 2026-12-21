@@ -1,0 +1,25 @@
+# 雾凇拼音 · 二简字开关
+# https://github.com/invinciblesmalltree/rime-ice-erjian
+#
+# 本文件不需要修改。启用方法：在 Rime 用户文件夹的 rime_ice.custom.yaml 里加入
+#
+#   patch:
+#     __include: rime_ice_erjian:/patch
+#
+# 双拼方案改用对应的 custom 文件，如 double_pinyin_flypy.custom.yaml。
+# 本文件和 opencc/erjian*.json、opencc/erjian*.txt 放在用户文件夹或系统的 rime-data 目录都可以。
+
+patch:
+  # 方案菜单（Ctrl+` 或 F4）里多一个开关：规范字 / 二简字
+  switches/+:
+    - name: erjian
+      states: [ 规范字, 二简字 ]
+
+  # 插在最后一个滤镜（uniquifier 去重）前面，转换后重复的候选（如 芭/笆/巴 → 巴）会被合并
+  engine/filters/@before last: simplifier@erjian
+
+  erjian:
+    option_name: erjian
+    opencc_config: erjian2.json   # erjian2.json = 第一表 + 第二表；erjian1.json = 只用第一表
+    tips: all                     # 候选后注明规范字：all 全部 | char 仅单字 | none 不显示
+    tags: [ abc ]

@@ -1,0 +1,12 @@
+__pycache__/
+*.zip
+IDS.TXT
+
+# 词库版由 tools/build_erjian.py 生成，发布在 Releases
+dict_ej*/cn_dicts/
+dict_ej*/rime_ice_ej*.dict.yaml
+
+# makepkg 产物
+aur/src/
+aur/pkg/
+aur/*.tar.*
