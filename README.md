@@ -42,6 +42,13 @@ patch:
 
 已经有 `rime_ice.custom.yaml` 的，只要在 `patch:` 下面加 `__include` 这一行，其他设置不用动。用双拼的话，加在对应方案的文件里，如 `double_pinyin_flypy.custom.yaml`。
 
+> **注意**：同一个 `patch:` 里有 `__include` 时，以 `/+` 结尾的键（如 `"speller/algebra/+"`）会从「追加」变成「整个替换」。比如在双拼方案里这样追加简拼规则，双拼原有的拼写规则会被全部换掉，退化成全拼。处理办法：
+>
+> - 只追加一项：改用 `@next`，如 `"speller/algebra/@next": abbrev/^(.).+$/$1/`。
+> - 追加多项：不用 `__include`，把 `rime_ice_erjian.yaml` 里 `patch:` 下的几项直接复制进你的 custom 文件。
+>
+> 原因：Rime 会先把 `patch:` 里的其他键合并进 `__include` 引用的内容，这一步就把 `/+` 消耗掉了，到真正打补丁时它已经是一个普通的覆盖。`@next` 是列表位置而不是操作符，不受影响。
+
 重新部署后，方案菜单（Ctrl+` 或 F4）里会多一个「规范字 / 二简字」开关。
 
 ### 设置

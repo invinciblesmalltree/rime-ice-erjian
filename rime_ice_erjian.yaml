@@ -7,6 +7,10 @@
 #     __include: rime_ice_erjian:/patch
 #
 # 双拼方案改用对应的 custom 文件，如 double_pinyin_flypy.custom.yaml。
+#
+# 注意：同一个 patch: 里有 __include 时，以 /+ 结尾的键会从追加变成整个替换。
+# 只追加一项改用 /@next，如 "speller/algebra/@next": abbrev/^(.).+$/$1/；
+# 追加多项就不要用 __include，把下面 patch: 里的几项直接复制进 custom 文件。
 # 本文件和 opencc/erjian*.json、opencc/erjian*.txt 放在用户文件夹或系统的 rime-data 目录都可以。
 
 patch:
