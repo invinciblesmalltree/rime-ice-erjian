@@ -86,11 +86,12 @@ python3 tools/build_erjian.py dict opencc <雾凇目录>/cn_dicts dict_ej2 2   #
 
 ## 字体
 
-转换表里一共用到 558 个不同的二简字形：基本区和扩展 A 306 个，扩展 B–F 129 个，扩展 G 116 个，扩展 H/I 7 个。系统字体通常显示不了扩展 G 以后的字，会变成方框。建议装其中一种：
+转换表里一共用到 527 个不同的二简字形：基本区和扩展 A 275 个，扩展 B–F 129 个，扩展 G 116 个，扩展 H/I 7 个。系统字体通常显示不了扩展 G 以后的字，会变成方框。建议按喜欢的风格装其中一种，两种都支持到 Unicode 17.0：
 
-- **BabelStone Han**（覆盖最全，含扩展 G/H/I；Arch 上是 AUR 的 `ttf-babelstone-han`）
-- 天珩全字库（TH-Tshyn）
-- 花园明朝 B + BabelStone Han 补扩展 G 以后
+- **[遍黑体](https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project/releases)（Plangothic）**：黑体，适合和思源黑体 / Noto Sans CJK 搭配。扩展 B 以后的二简字全有，基本区和扩展 A 的字由系统的中文字体显示。P1、P2 两个文件都要装；Arch 上是 archlinuxcn 源的 `ttf-plangothic`。
+- **[字云](https://kamichikoichi.github.io/jigmo/)（Jigmo）**：宋体（明朝体），转换表里的字全有。三个文件都要装；Arch 上是官方源的 `ttf-jigmo`。
+
+较新的 Windows 自带 SimSun-ExtG（`SimsunExtG.ttf`），转换表里扩展 G/H/I 的字它全有，已经有这个字体的不用为这些字另装。BabelStone Han 也可以用，但缺 𦿾、𮦦 两个字，目前只支持到 Unicode 16.0。
 
 Unicode 还没收录的约 200 个二简字形（IRG N2921，2026 年 3 月的预提案），本方案打不出来，对应的字保持规范字，例如 霸、避、翻、繁、遥、疑、德、等、鬼、要、身、高，以及「隹」「灬」以外大部分第二表偏旁的类推字。
 
