@@ -42,7 +42,7 @@ def compose(data: dict, level: int) -> dict:
     原转换器是按顺序做字符串替换（先第一表再第二表）。这里化成一步到位的字典：
       - 单字：两表的明确条目 → 人工校正覆盖 → 类推结果补空缺。
       - 词组：词组规则给出的结果里，凡是没被词组规则改动的字，再套用单字规则
-        （例如「真雕」→「真𩾗」→「𰅴𩾗」）。
+        （例如「真雕」→「真𳐀」→「𰅴𳐀」）。
     """
     chars, phrases = {}, {}
     for n in range(1, level + 1):
@@ -78,7 +78,7 @@ def compose(data: dict, level: int) -> dict:
         if v != k:
             out[k] = v
 
-    # 第二表只把鸟名里的「雕」（鵰）简作「𩾗」，用「林雕」「海雕」等词组规则实现。
+    # 第二表只把鸟名里的「雕」（鵰）简作「𳐀」，用「林雕」「海雕」等词组规则实现。
     # 最长匹配时它们会吃掉「园林雕塑」「老雕虫」里雕刻义的「雕」（应作「刁」），这里加保护词条。
     for k in list(phrases):
         if len(k) == 2 and k[1] == '雕' and k in out:
@@ -200,7 +200,7 @@ def write_dicts(opencc_dir: str, cn_dicts: str, outdir: str, level: int):
         header.insert(0, '# 由 build_erjian.py 从雾凇拼音 cn_dicts/%s.dict.yaml 转换为二简字（%s），%s 生成'
                       % (name, '第一表' if level == 1 else '第一表+第二表', date.today().isoformat()))
         if name == '8105':
-            header.insert(1, '# 末尾补充了只由词组规则产生的二简字（如 𩾗 diao），否则不带编码的词条无法自动编码')
+            header.insert(1, '# 末尾补充了只由词组规则产生的二简字（如 𳐀 diao），否则不带编码的词条无法自动编码')
         seen, body, changed = set(), [], 0
         for line in lines[body_start:]:
             if not line or line.startswith('#'):
